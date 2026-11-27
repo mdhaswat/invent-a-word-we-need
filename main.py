@@ -8,6 +8,10 @@ import os
 
 ENTRY = "dotghost \u2014 the reply that never arrives after the typing dots appear, then vanish."
 
+# The gate allows 1-140 characters; refuse to write an entry that cannot pass it.
+if not 1 <= len(ENTRY) <= 140:
+    raise ValueError(f"entry must be 1-140 characters, got {len(ENTRY)}")
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
